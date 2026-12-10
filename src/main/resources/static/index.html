@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>My Bank</h2>
+    <button id="logoutButton" class="secondary hidden" type="button">
+        Logout
+    </button>
+</header>
+
+<main class="container">
+    <section id="loginSection" class="panel auth-panel">
+
+        <h1>Login</h1>
+        <p class="muted">Enter your registered email and password.</p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required placeholder="Enter email">
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter password">
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="switch-text">
+            New user?
+            <a href="#" id="showRegister">Create an account</a>
+        </p>
+
+    </section>
+
+
+    <section id="registerSection" class="panel auth-panel hidden">
+
+        <h1>Create Account</h1>
+        <p class="muted">Register to start using the demo banking application.</p>
+        <form id="registerForm">
+
+            <label for="registerName">Full name</label>
+            <input id="registerName" required placeholder="Enter full name">
+
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" required placeholder="Enter email">
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" required minlength="4" placeholder="Create password">
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p class="switch-text"> Already registered?<a href="#" id="showLogin">Login</a></p>
+
+    </section>
+
+
+    <section id="dashboardSection" class="hidden">
+
+        <div class="welcome">
+
+            <div>
+                <h1>Hello, <span id="userName">User</span></h1>
+                <p class="muted">Here is your savings account overview.</p>
+            </div>
+
+            <p class="user-id">User ID: <strong id="userId"></strong></p>
+
+        </div>
+
+
+        <div class="balance-card">
+
+            <p>Savings balance</p>
+            <h2>₹ <span id="balance">0.00</span></h2>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>Banking services</h2>
+
+            <div class="forms-grid">
+
+
+                <form id="depositForm" class="service-form">
+
+                    <h3>Deposit money</h3>
+
+                    <label for="depositAmount">Amount (₹)</label>
+
+                    <input id="depositAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                    <button type="submit">Deposit</button>
+
+                </form>
+
+
+                <form id="withdrawForm" class="service-form">
+
+                    <h3>Withdraw money</h3>
+
+                    <label for="withdrawAmount">Amount (₹)</label>
+
+                    <input id="withdrawAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                    <button type="submit">Withdraw</button>
+                </form>
+
+
+                <form id="transferForm" class="service-form">
+
+                    <h3>Transfer money</h3>
+                    <label for="receiverId">Receiver User ID</label>
+
+                    <input id="receiverId" type="number" min="1" required placeholder="Enter receiver ID">
+
+                    <label for="transferAmount">Amount (₹)</label>
+
+                    <input id="transferAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                    <button type="submit">Transfer</button>
+                </form>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="section-heading">
+
+                <h2>My transaction history</h2>
+
+                <button id="statementButton" class="secondary" type="button">Download statement (CSV)</button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Related User</th>
+                        <th>Date</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="transactionRows">
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No transactions yet.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
